@@ -64,7 +64,7 @@ def analyze_cv(cv_text, role, level, focus):
         "ats_tips": ["Add keywords"]
     }}
     """
-    res = client.chat.completions.create(model="llama-3.3-70b-versatile", messages=[{"role":"user","content":prompt}], temperature=0.3, response_format={"type":"json_object"})
+    res = client.chat.completions.create(model=openai/gpt-oss-120b", messages=[{"role":"user","content":prompt}], temperature=0.3, response_format={"type":"json_object"})
     txt = re.sub(r"```json|```","",res.choices[0].message.content).strip()
     return json.loads(txt)
 
