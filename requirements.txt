@@ -1,4 +1,8 @@
-streamlit
-groq
-pypdf
-python-docx
+    streamlit
+    PyMuPDF
+    beautifulsoup4
+    groq
+    sentence-transformers
+    faiss-cpu
+    numpy
+    requests
