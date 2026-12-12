@@ -1,10 +1,215 @@
 import streamlit as st
-import os, json, re
+import os, json, re, time
 from pypdf import PdfReader
 import docx
 from groq import Groq
-
 st.set_page_config(page_title="TalentLens | AI CV Analyzer", page_icon="✦", layout="wide")
+
+# ==========================================
+# TALENTLENS 2026 - 5 SECOND WELCOME SCREEN
+# ==========================================
+
+if "talentlens_welcome_shown" not in st.session_state:
+
+    splash = st.empty()
+
+    with splash.container():
+        st.markdown("""
+        <style>
+        .splash {
+            height: 90vh;
+            min-height: 560px;
+            background:
+                radial-gradient(circle at 80% 20%, #25218a 0%, transparent 35%),
+                radial-gradient(circle at 10% 90%, #32116c 0%, transparent 35%),
+                linear-gradient(135deg, #030817, #071b45, #100b36);
+            border: 1px solid #343b80;
+            border-radius: 24px;
+            padding: 35px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            animation: appear 0.8s ease;
+        }
+
+        @keyframes appear {
+            from {opacity: 0; transform: scale(.97);}
+            to {opacity: 1; transform: scale(1);}
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .brand span {
+            color: #8b83ff;
+        }
+
+        .main-content {
+            text-align: center;
+            padding: 35px 5px;
+        }
+
+        .welcome-label {
+            display: inline-block;
+            background: #202653;
+            border: 1px solid #5553a8;
+            border-radius: 30px;
+            padding: 10px 22px;
+            color: #c7c9ff;
+            animation: float 2s infinite ease-in-out;
+        }
+
+        .main-content h1 {
+            font-size: clamp(42px, 7vw, 76px);
+            font-weight: 900;
+            margin: 20px 0 5px;
+            background: linear-gradient(90deg, #fff, #9b8cff, #20caff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 23px;
+            color: #d5ddff;
+        }
+
+        .tagline {
+            color: #9c9bff;
+            font-size: 18px;
+            margin-top: 15px;
+            letter-spacing: 3px;
+        }
+
+        .loading-box {
+            max-width: 550px;
+            margin: 35px auto;
+            padding: 22px;
+            background: rgba(255,255,255,.07);
+            border: 1px solid #393d80;
+            border-radius: 20px;
+        }
+
+        .loading-text {
+            font-size: 19px;
+            color: white;
+            text-align: center;
+        }
+
+        .loading-track {
+            height: 9px;
+            background: #252653;
+            border-radius: 20px;
+            margin-top: 18px;
+            overflow: hidden;
+        }
+
+        .loading-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg,#20caff,#8b5cf6);
+            border-radius: 20px;
+            animation: loading 5s linear forwards;
+        }
+
+        @keyframes loading {
+            to {width: 100%;}
+        }
+
+        @keyframes float {
+            0%,100% {transform: translateY(0);}
+            50% {transform: translateY(-8px);}
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 12px;
+            text-align: center;
+            color: #d7d9ff;
+            font-size: 14px;
+        }
+
+        .feature-icon {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        @media(max-width:600px) {
+            .splash {padding: 20px; height: 85vh;}
+            .features {grid-template-columns: repeat(2,1fr);}
+            .subtitle {font-size: 17px;}
+        }
+        </style>
+
+        <div class="splash">
+
+            <div class="brand">
+                ✦ Talent<span>Lens</span>
+                <div style="font-size:12px;color:#a5b4fc;font-weight:400;">
+                    AI Career Intelligence
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div class="welcome-label">
+                    ✨ Welcome to TalentLens
+                </div>
+
+                <h1>TalentLens</h1>
+
+                <div class="subtitle">
+                    Your AI-Powered CV Analyzer
+                </div>
+
+                <div class="tagline">
+                    ANALYZE • IMPROVE • GROW
+                </div>
+
+                <div class="loading-box">
+                    <div class="loading-text">
+                        ✨ Welcome! Let's analyze your CV...
+                    </div>
+                    <div class="loading-track">
+                        <div class="loading-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features">
+                <div>
+                    <div class="feature-icon">🎯</div>
+                    Get Your CV Score
+                </div>
+                <div>
+                    <div class="feature-icon">📊</div>
+                    Discover Skill Gaps
+                </div>
+                <div>
+                    <div class="feature-icon">💡</div>
+                    Personalized Suggestions
+                </div>
+                <div>
+                    <div class="feature-icon">🚀</div>
+                    Career Growth
+                </div>
+            </div>
+
+        </div>
+        """, unsafe_allow_html=True)
+
+    time.sleep(5)
+    splash.empty()
+
+    st.session_state.talentlens_welcome_shown = True
+
+# ==========================================
+# YOUR EXISTING CSS AND APP CONTINUE BELOW
+# ==========================================
 
 # --- PREMIUM BUT SAFE CSS ---
 st.markdown("""
