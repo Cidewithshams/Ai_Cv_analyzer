@@ -1,8 +1,10 @@
-    streamlit
-    PyMuPDF
-    beautifulsoup4
-    groq
-    sentence-transformers
-    faiss-cpu
-    numpy
-    requests
+streamlit>=1.42.0
+PyMuPDF
+beautifulsoup4
+groq>=0.18.0
+sentence-transformers
+faiss-cpu
+numpy
+requests
+pypdf>=5.0.0
+python-docx>=1.1.2
